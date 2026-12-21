@@ -1,3 +1,5 @@
+import Nameless.Scenario.C4
+
 inductive XWResult where
   | forced
   | reject
@@ -5,7 +7,7 @@ inductive XWResult where
 
 -- 失败结局
 inductive C3S22 : {_ : Bool} → Type where
-  | A : @C3S22 gj
+  | A : @C4S0 gj → @C3S22 gj
 
 -- 失败结局：受罚
 inductive C3S21 : {_ : Bool} → Type where
@@ -21,7 +23,7 @@ inductive C3S19 : {_ : Bool} → Type where
 
 -- 苟安结局
 inductive C3S18 : {_ : Bool} → Type where
-  | A : @C3S18 gj
+  | A : @C4S0 gj → @C3S18 gj
 
 -- 苟安结局：贬官
 inductive C3S17 : {_ : Bool} → Type where
@@ -37,7 +39,7 @@ inductive C3S15 : {_ : Bool} → Type where
 
 -- 史实结局
 inductive C3S14 : {_ : Bool} → Type where
-  | A : @C3S14 gj
+  | A : @C4S0 gj → @C3S14 gj
 
 -- 史实结局：全面工程
 inductive C3S13 : {_ : Bool} → Type where

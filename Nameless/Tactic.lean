@@ -30,7 +30,20 @@ macro "A" : tactic => `(tactic|first
   | refine .A26 ?_
   | refine .A ?_
   | fail "A 选项不可用")
-macro "B" : tactic => `(tactic|first | refine .B ?_ | fail "B 选项不可用")
+macro "B" : tactic => `(tactic|first
+  | refine .B0 ?_
+  | refine .B1 ?_
+  | refine .B2 ?_
+  | refine .B3 ?_
+  | refine .B4 ?_
+  | refine .B5 ?_
+  | refine .B6 ?_
+  | refine .B7 ?_
+  | refine .B8 ?_
+  | refine .B9 ?_
+  | refine .B10 ?_
+  | refine .B ?_
+  | fail "B 选项不可用")
 macro "C" : tactic => `(tactic|first
   | refine .C0 ?_
   | refine .C1 ?_

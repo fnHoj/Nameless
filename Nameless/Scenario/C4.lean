@@ -1,3 +1,50 @@
+-- 迷宫入口（第三幕第一部分结束，止于地下迷宫前）
+inductive C4S36 {gj : Bool} {aw : Bool} {wp : Ordering} : Type where
+
+-- 小将军反应：观察试探
+inductive C4S35 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4S36 gj aw wp → @C4S35 gj aw wp
+
+-- 小将军反应：抬出法师
+inductive C4S34 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4S36 gj aw wp → @C4S34 gj aw wp
+
+-- 小将军反应：恳请通报
+inductive C4S33 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4S36 gj aw wp → @C4S33 gj aw wp
+
+-- 与小将军的对话
+inductive C4S32 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4S33 gj aw wp → @C4S32 gj aw wp
+  | B : @C4S34 gj aw wp → @C4S32 gj aw wp
+  | C : @C4S35 gj aw wp → @C4S32 gj aw wp
+
+-- 抵达将军府
+inductive C4S31 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4S32 gj aw wp → @C4S31 gj aw wp
+
+-- 前往将军府
+inductive C4S30 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4S31 gj aw wp → @C4S30 gj aw wp
+
+-- 列娜塔：无物品
+inductive C4S29 {gj : Bool} {aw : Bool} where
+  | A : @C4S30 gj aw .lt → @C4S29 gj aw
+
+-- 列娜塔：《般若心经》
+inductive C4S28 {gj : Bool} {aw : Bool} where
+  | A : @C4S30 gj aw .eq → @C4S28 gj aw
+
+-- 列娜塔：旧佛像
+inductive C4S27 {gj : Bool} {aw : Bool} where
+  | A : @C4S30 gj aw .gt → @C4S27 gj aw
+
+-- 列娜塔
+inductive C4S26 {gj aw : Bool} : Ordering → Type where
+  | A : @C4S27 gj aw → @C4S26 gj aw .gt
+  | B : @C4S28 gj aw → @C4S26 gj aw .eq
+  | C : @C4S29 gj aw → @C4S26 gj aw .lt
+
 mutual
 
 -- 你会舍生护经吗？
@@ -89,6 +136,7 @@ inductive C4S12 : {_ _ : Bool} → {_ : Ordering} →
   | A12 : @C4S12 gj aw wp false false false false → @C4S12 gj aw wp false true false false
   | A13 : @C4S12 gj aw wp false false false false → @C4S12 gj aw wp false false true false
   | A14 : @C4S12 gj aw wp false false false false → @C4S12 gj aw wp false false false true
+  | A15 : @C4S26 gj aw wp → @C4S12 gj aw wp false false false false
 
 end
 

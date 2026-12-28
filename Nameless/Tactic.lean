@@ -1,6 +1,7 @@
 import Nameless.Scenario.C0
 
 macro "A" : tactic => `(tactic|first
+  | exact .A
   | refine .A0 ?_
   | refine .A1 ?_
   | refine .A2 ?_

@@ -8,14 +8,22 @@ inductive C10Good : Type where
 inductive C10MidB : Type where
   | A : C10MidB
 
--- 终局：中等-共存亡
-inductive C10MidA : Type where
-  | A : C10MidA
+-- 终局：中等-共存亡（后半）
+inductive C10MidA2 : Type where
+  | A : C10MidA2
 
--- 终局：中等
+-- 终局：中等-共存亡（前半）
+inductive C10MidA : Type where
+  | A : C10MidA2 → C10MidA
+
+-- 终局：中等（后半）
+inductive C10Mid2 : Type where
+  | A : C10MidA → C10Mid2
+  | B : C10MidB → C10Mid2
+
+-- 终局：中等（前半）
 inductive C10Mid : Type where
-  | A : C10MidA → C10Mid
-  | B : C10MidB → C10Mid
+  | A : C10Mid2 → C10Mid
 
 -- 终局：最差-否认
 inductive C10EndDeny : Type where
@@ -30,13 +38,21 @@ inductive C10Struggle : Type where
   | A : C10EndConfess → C10Struggle
   | B : C10EndDeny → C10Struggle
 
--- 最差：极端现实主义（B-B-B）
-inductive C10BadReal : Type where
-  | A : C10Struggle → C10BadReal
+-- 最差：极端现实主义（B-B-B）——后半
+inductive C10BadReal2 : Type where
+  | A : C10Struggle → C10BadReal2
 
--- 最差：极端理想主义（A-A-A）
+-- 最差：极端现实主义（B-B-B）——前半
+inductive C10BadReal : Type where
+  | A : C10BadReal2 → C10BadReal
+
+-- 最差：极端理想主义（A-A-A）——后半
+inductive C10BadIdeal2 : Type where
+  | A : C10Struggle → C10BadIdeal2
+
+-- 最差：极端理想主义（A-A-A）——前半
 inductive C10BadIdeal : Type where
-  | A : C10Struggle → C10BadIdeal
+  | A : C10BadIdeal2 → C10BadIdeal
 
 -- 回看：文物贩子
 inductive C10R3 : {_ _ : Bool} → Bool → Type where

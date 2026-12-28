@@ -14,9 +14,9 @@ inductive C5S4A {gj : Bool} {aw : Bool} where
 
 -- 列娜塔
 inductive C5S4 {gj aw : Bool} : Ordering → Type where
-  | A : @C5S4A gj aw → @C5S4 gj aw .gt
-  | B : @C5S4B gj aw → @C5S4 gj aw .eq
-  | C : @C5S4C gj aw → @C5S4 gj aw .lt
+  | A0 : @C5S4A gj aw → @C5S4 gj aw .gt
+  | A1 : @C5S4B gj aw → @C5S4 gj aw .eq
+  | A2 : @C5S4C gj aw → @C5S4 gj aw .lt
 
 mutual
 

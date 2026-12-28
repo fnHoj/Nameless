@@ -1,5 +1,302 @@
--- 迷宫入口（第三幕第一部分结束，止于地下迷宫前）
+-- 地下迷宫：大将军地宫（后续剧情待续）
+inductive C4S37 {gj : Bool} {aw : Bool} {wp : Ordering} : Type where
+
+mutual
+
+-- 地下迷宫节点 0
+inductive C4M0 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M7 gj aw wp → @C4M0 gj aw wp
+
+-- 地下迷宫节点 1
+inductive C4M1 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M2 gj aw wp → @C4M1 gj aw wp
+
+-- 地下迷宫节点 2
+inductive C4M2 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M3 gj aw wp → @C4M2 gj aw wp
+  | B : @C4M8 gj aw wp → @C4M2 gj aw wp
+  | C : @C4M1 gj aw wp → @C4M2 gj aw wp
+
+-- 地下迷宫节点 3
+inductive C4M3 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M10 gj aw wp → @C4M3 gj aw wp
+  | B : @C4M2 gj aw wp → @C4M3 gj aw wp
+
+-- 地下迷宫节点 4
+inductive C4M4 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M5 gj aw wp → @C4M4 gj aw wp
+  | B : @C4M20 gj aw wp → @C4M4 gj aw wp
+
+-- 地下迷宫节点 5
+inductive C4M5 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M6 gj aw wp → @C4M5 gj aw wp
+  | B : @C4M11 gj aw wp → @C4M5 gj aw wp
+  | C : @C4M4 gj aw wp → @C4M5 gj aw wp
+
+-- 地下迷宫节点 6
+inductive C4M6 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M13 gj aw wp → @C4M6 gj aw wp
+  | B : @C4M5 gj aw wp → @C4M6 gj aw wp
+
+-- 地下迷宫节点 7
+inductive C4M7 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M8 gj aw wp → @C4M7 gj aw wp
+  | B : @C4M0 gj aw wp → @C4M7 gj aw wp
+
+-- 地下迷宫节点 8
+inductive C4M8 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M7 gj aw wp → @C4M8 gj aw wp
+  | B : @C4M2 gj aw wp → @C4M8 gj aw wp
+
+-- 地下迷宫节点 9
+inductive C4M9 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M10 gj aw wp → @C4M9 gj aw wp
+  | B : @C4M35 gj aw wp → @C4M9 gj aw wp
+
+-- 地下迷宫节点 10
+inductive C4M10 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M9 gj aw wp → @C4M10 gj aw wp
+  | B : @C4M3 gj aw wp → @C4M10 gj aw wp
+
+-- 地下迷宫节点 11
+inductive C4M11 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M12 gj aw wp → @C4M11 gj aw wp
+  | B : @C4M5 gj aw wp → @C4M11 gj aw wp
+
+-- 地下迷宫节点 12
+inductive C4M12 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M22 gj aw wp → @C4M12 gj aw wp
+  | B : @C4M11 gj aw wp → @C4M12 gj aw wp
+
+-- 地下迷宫节点 13
+inductive C4M13 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M6 gj aw wp → @C4M13 gj aw wp
+
+-- 地下迷宫节点 14
+inductive C4M14 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M15 gj aw wp → @C4M14 gj aw wp
+  | B : @C4M38 gj aw wp → @C4M14 gj aw wp
+
+-- 地下迷宫节点 15
+inductive C4M15 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M24 gj aw wp → @C4M15 gj aw wp
+  | B : @C4M14 gj aw wp → @C4M15 gj aw wp
+
+-- 地下迷宫节点 16
+inductive C4M16 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M17 gj aw wp → @C4M16 gj aw wp
+
+-- 地下迷宫节点 17
+inductive C4M17 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M18 gj aw wp → @C4M17 gj aw wp
+  | B : @C4M25 gj aw wp → @C4M17 gj aw wp
+  | C : @C4M16 gj aw wp → @C4M17 gj aw wp
+
+-- 地下迷宫节点 18
+inductive C4M18 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M17 gj aw wp → @C4M18 gj aw wp
+
+-- 地下迷宫节点 19
+inductive C4M19 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M20 gj aw wp → @C4M19 gj aw wp
+  | B : @C4M36 gj aw wp → @C4M19 gj aw wp
+
+-- 地下迷宫节点 20
+inductive C4M20 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M21 gj aw wp → @C4M20 gj aw wp
+  | B : @C4M19 gj aw wp → @C4M20 gj aw wp
+  | C : @C4M4 gj aw wp → @C4M20 gj aw wp
+
+-- 地下迷宫节点 21
+inductive C4M21 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M20 gj aw wp → @C4M21 gj aw wp
+
+-- 地下迷宫节点 22
+inductive C4M22 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M23 gj aw wp → @C4M22 gj aw wp
+  | B : @C4M12 gj aw wp → @C4M22 gj aw wp
+
+-- 地下迷宫节点 23
+inductive C4M23 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M31 gj aw wp → @C4M23 gj aw wp
+  | B : @C4M22 gj aw wp → @C4M23 gj aw wp
+
+-- 地下迷宫节点 24
+inductive C4M24 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M25 gj aw wp → @C4M24 gj aw wp
+  | B : @C4M15 gj aw wp → @C4M24 gj aw wp
+
+-- 地下迷宫节点 25
+inductive C4M25 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M33 gj aw wp → @C4M25 gj aw wp
+  | B : @C4M24 gj aw wp → @C4M25 gj aw wp
+  | C : @C4M17 gj aw wp → @C4M25 gj aw wp
+
+-- 地下迷宫节点 26
+inductive C4M26 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M27 gj aw wp → @C4M26 gj aw wp
+  | B : @C4M47 gj aw wp → @C4M26 gj aw wp
+
+-- 地下迷宫节点 27
+inductive C4M27 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M34 gj aw wp → @C4M27 gj aw wp
+  | B : @C4M26 gj aw wp → @C4M27 gj aw wp
+
+-- 地下迷宫节点 28
+inductive C4M28 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M29 gj aw wp → @C4M28 gj aw wp
+  | B : @C4M42 gj aw wp → @C4M28 gj aw wp
+
+-- 地下迷宫节点 29
+inductive C4M29 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M51 gj aw wp → @C4M29 gj aw wp
+  | B : @C4M28 gj aw wp → @C4M29 gj aw wp
+
+-- 地下迷宫节点 30
+inductive C4M30 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M31 gj aw wp → @C4M30 gj aw wp
+  | B : @C4M43 gj aw wp → @C4M30 gj aw wp
+
+-- 地下迷宫节点 31
+inductive C4M31 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M37 gj aw wp → @C4M31 gj aw wp
+  | B : @C4M30 gj aw wp → @C4M31 gj aw wp
+  | C : @C4M23 gj aw wp → @C4M31 gj aw wp
+
+-- 地下迷宫节点 32
+inductive C4M32 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M33 gj aw wp → @C4M32 gj aw wp
+
+-- 地下迷宫节点 33
+inductive C4M33 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M40 gj aw wp → @C4M33 gj aw wp
+  | B : @C4M32 gj aw wp → @C4M33 gj aw wp
+  | C : @C4M25 gj aw wp → @C4M33 gj aw wp
+
+-- 地下迷宫节点 34
+inductive C4M34 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M35 gj aw wp → @C4M34 gj aw wp
+  | B : @C4M27 gj aw wp → @C4M34 gj aw wp
+
+-- 地下迷宫节点 35
+inductive C4M35 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M34 gj aw wp → @C4M35 gj aw wp
+  | B : @C4M9 gj aw wp → @C4M35 gj aw wp
+
+-- 地下迷宫节点 36
+inductive C4M36 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M19 gj aw wp → @C4M36 gj aw wp
+
+-- 地下迷宫节点 37
+inductive C4M37 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M31 gj aw wp → @C4M37 gj aw wp
+
+-- 地下迷宫节点 38
+inductive C4M38 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M39 gj aw wp → @C4M38 gj aw wp
+  | B : @C4M53 gj aw wp → @C4M38 gj aw wp
+  | C : @C4M14 gj aw wp → @C4M38 gj aw wp
+
+-- 地下迷宫节点 39
+inductive C4M39 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M46 gj aw wp → @C4M39 gj aw wp
+  | B : @C4M38 gj aw wp → @C4M39 gj aw wp
+
+-- 地下迷宫节点 40
+inductive C4M40 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M33 gj aw wp → @C4M40 gj aw wp
+
+-- 地下迷宫节点 41
+inductive C4M41 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M42 gj aw wp → @C4M41 gj aw wp
+  | B : @C4M48 gj aw wp → @C4M41 gj aw wp
+
+-- 地下迷宫节点 42
+inductive C4M42 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M41 gj aw wp → @C4M42 gj aw wp
+  | B : @C4M28 gj aw wp → @C4M42 gj aw wp
+
+-- 地下迷宫节点 43
+inductive C4M43 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M44 gj aw wp → @C4M43 gj aw wp
+  | B : @C4M52 gj aw wp → @C4M43 gj aw wp
+  | C : @C4M30 gj aw wp → @C4M43 gj aw wp
+
+-- 地下迷宫节点 44
+inductive C4M44 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M57 gj aw wp → @C4M44 gj aw wp
+  | B : @C4M43 gj aw wp → @C4M44 gj aw wp
+
+-- 地下迷宫节点 45
+inductive C4M45 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M54 gj aw wp → @C4M45 gj aw wp
+
+-- 地下迷宫节点 46
+inductive C4M46 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M47 gj aw wp → @C4M46 gj aw wp
+  | B : @C4M39 gj aw wp → @C4M46 gj aw wp
+
+-- 地下迷宫节点 47
+inductive C4M47 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M46 gj aw wp → @C4M47 gj aw wp
+  | B : @C4M26 gj aw wp → @C4M47 gj aw wp
+
+-- 地下迷宫节点 48
+inductive C4M48 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M49 gj aw wp → @C4M48 gj aw wp
+  | B : @C4M41 gj aw wp → @C4M48 gj aw wp
+
+-- 地下迷宫节点 49
+inductive C4M49 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M55 gj aw wp → @C4M49 gj aw wp
+  | B : @C4M48 gj aw wp → @C4M49 gj aw wp
+
+-- 地下迷宫节点 50
+inductive C4M50 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M51 gj aw wp → @C4M50 gj aw wp
+  | B : @C4M56 gj aw wp → @C4M50 gj aw wp
+
+-- 地下迷宫节点 51
+inductive C4M51 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M50 gj aw wp → @C4M51 gj aw wp
+  | B : @C4M29 gj aw wp → @C4M51 gj aw wp
+
+-- 地下迷宫节点 52
+inductive C4M52 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M43 gj aw wp → @C4M52 gj aw wp
+
+-- 地下迷宫节点 53
+inductive C4M53 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M54 gj aw wp → @C4M53 gj aw wp
+  | B : @C4M38 gj aw wp → @C4M53 gj aw wp
+
+-- 地下迷宫节点 54
+inductive C4M54 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M55 gj aw wp → @C4M54 gj aw wp
+  | B : @C4M53 gj aw wp → @C4M54 gj aw wp
+  | C : @C4M45 gj aw wp → @C4M54 gj aw wp
+
+-- 地下迷宫节点 55
+inductive C4M55 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M54 gj aw wp → @C4M55 gj aw wp
+  | B : @C4M49 gj aw wp → @C4M55 gj aw wp
+
+-- 地下迷宫节点 56
+inductive C4M56 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M57 gj aw wp → @C4M56 gj aw wp
+  | B : @C4M50 gj aw wp → @C4M56 gj aw wp
+
+-- 地下迷宫节点 57
+inductive C4M57 {gj : Bool} {aw : Bool} {wp : Ordering} where
+  | A : @C4M56 gj aw wp → @C4M57 gj aw wp
+  | B : @C4M44 gj aw wp → @C4M57 gj aw wp
+  | C : @C4S37 gj aw wp → @C4M57 gj aw wp
+
+end
+
+-- 迷宫入口
 inductive C4S36 {gj : Bool} {aw : Bool} {wp : Ordering} : Type where
+  | A : @C4M0 gj aw wp → @C4S36 gj aw wp
 
 -- 小将军反应：观察试探
 inductive C4S35 {gj : Bool} {aw : Bool} {wp : Ordering} where

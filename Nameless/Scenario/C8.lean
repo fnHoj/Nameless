@@ -1,16 +1,12 @@
 import Nameless.Scenario.C9
 
--- 结局：是否押送窃贼（cf = true 表示押送归案，false 表示放走速回）
-inductive C8S2 {gj aw wp zb : Bool} (cf : Bool) : Type where
-  | A : @C9S0 gj aw wp zb cf → @C8S2 gj aw wp zb cf
-
 -- 归案
 inductive C8S1A {gj aw wp zb : Bool} : Type where
-  | A : @C8S2 gj aw wp zb true → @C8S1A gj aw wp zb
+  | A : @C9S0 gj aw wp zb true → @C8S1A gj aw wp zb
 
 -- 放走
 inductive C8S1B {gj aw wp zb : Bool} : Type where
-  | A : @C8S2 gj aw wp zb false → @C8S1B gj aw wp zb
+  | A : @C9S0 gj aw wp zb false → @C8S1B gj aw wp zb
 
 -- 质问窃贼
 inductive C8S1Q {gj aw wp zb : Bool} : Type where

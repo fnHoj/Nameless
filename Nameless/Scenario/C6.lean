@@ -252,16 +252,8 @@ inductive C6S2B {gj : Bool} {aw : Bool} {wp : Bool} where
 inductive C6S2A {gj : Bool} {aw : Bool} {wp : Bool} where
   | A : @C6S3 gj aw wp → @C6S2A gj aw wp
 
--- 与小将军的对话
-inductive C6S2 {gj : Bool} {aw : Bool} {wp : Bool} where
-  | A : @C6S2A gj aw wp → @C6S2 gj aw wp
-  | B : @C6S2B gj aw wp → @C6S2 gj aw wp
-  | C : @C6S2C gj aw wp → @C6S2 gj aw wp
-
--- 抵达将军府
-inductive C6S1 {gj : Bool} {aw : Bool} {wp : Bool} where
-  | A : @C6S2 gj aw wp → @C6S1 gj aw wp
-
--- 前往将军府
+-- 前往将军府（与小将军对话）
 inductive C6S0 {gj : Bool} {aw : Bool} {wp : Bool} where
-  | A : @C6S1 gj aw wp → @C6S0 gj aw wp
+  | A : @C6S2A gj aw wp → @C6S0 gj aw wp
+  | B : @C6S2B gj aw wp → @C6S0 gj aw wp
+  | C : @C6S2C gj aw wp → @C6S0 gj aw wp
